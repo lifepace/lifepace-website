@@ -90,6 +90,7 @@ the engine have to deliver it before launch, or the page changes first.
 | 24-month deletion with a 30-day email, a run's raw file kept with the account (lifepace-engine#637), other raw device data 90 days, plan versions kept (policy 7) | Tree M M4, M-b, M-g |
 | Export, withdraw consent and delete the account in the app (policy 11) | Tree M M-b (export, deletion), M-d |
 | Garmin: activities; sleep, resting heart rate, HRV status with consent (policy 4) | Tree M M2, M-f; needs Garmin partner approval |
+| Runs imported from a zip of FIT files under Settings: the browser sends only the FIT files, other sports discarded, a run kept like a Garmin run (policy 4, 7) | lifepace-engine#501 (`/app/settings/import`); the privacy text ships before the engine change |
 | Race weather: only the location rounded to about 11 km leaves (policy 9) | built (docs/10 §9, "Handling the data"); off until launch |
 | Usage statistics only after the user switches on "Help improve LifePace", off by default (policy 2, 8) | `/v1/stats` built; the app sends it today without asking (owner decision 2026-10-25: opt-in). The app change is in lifepace-ios, not the engine |
 
