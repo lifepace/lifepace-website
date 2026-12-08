@@ -75,17 +75,17 @@ the engine have to deliver it before launch, or the page changes first.
 | Structured workouts for the next seven days on Apple Watch and Garmin, updated with the plan (home) | Apple Watch: lifepace-ios `Model/WatchSchedule.swift` (WorkoutKit), built. Garmin calendar: `internal/garminconnect/training.go`, built on an evaluation key; needs Garmin production approval |
 | Morning check-in, plus sleep, HRV and resting HR against the runner's own range, change today's session (home) | built in the web app (docs/10 §5, `internal/app/readiness.go`); the iPhone app has no check-in yet (`lifepace-2s1s.4`) |
 | Preview of the days that change before saving; every plan version kept with its cause (home) | built (`internal/app/preview.go`, `internal/app/history.go`) |
-| Moving a session; staged return after illness, injury or a break, per site (home) | built (`R-moved-session*`, `R-comeback-*`, `R-injury-*`); the iPhone app does not move sessions yet |
+| Moving a session; running paused while ill or injured, then the comeback after a break scaled by its length (home) | built (`R-moved-session*`, `R-illness-hold-running`, `R-running-break`, `R-comeback-*`); the iPhone app does not move sessions yet |
 | Strength in the gym, at home or as a 10-minute snack; balance from 65; strength optional (home) | built (`StrengthStyle`, `STRENGTH_SNACK`, `balance.min_age_years`) |
-| Pregnancy, postpartum, menopause, pelvic floor, bone (home) | built (docs/10 §9); menopause gives notes only, no load change (#13) |
+| Every level and every age, first walk-run to marathon (home) | built: walk-run rungs, age in the recovery profile, balance from 65 |
 | Optional race estimate, taper with a sharpener, carbohydrate for long runs, heat (home) | built (`R-race-estimate-riegel`, `R-taper-*`, `R-fuelling-long-session`, `R-heat-*`) |
 | Fitness age from VO2max (HUNT), habits score out of 100 (home) | built in the web app (`templates/longevity.html`); the iPhone app does not show it yet |
 | Run analysis and a score of how closely the run followed the plan (home) | built in the web app (`templates/run.html`, `internal/app/execution.go`) |
-| 402 rules, 121 quoting research verbatim, 73 sources, 43 session kinds (home) | counted in `internal/training/config/v1.json` on 2026-11-05 (`evidence_status` not `product_default_unvalidated`; distinct `source_id`); recount when the config changes |
+| 314 rules, 49 quoting research verbatim, 65 sources, 38 session kinds (home) | counted in `internal/training/config/v1.json` on 2026-12-08, after lifepace-engine#869 (`rules` entries; of them `evidence_status` not `product_default_unvalidated`; distinct `sources[].source_id`; `templates` entries); recount when the config changes |
 | Rules traced to a source or marked as our choice; plan says why it changed (home) | evidence labels and plan notes built; no LLM in the planning path |
 | Coming later: forgiving streaks and levels; road to a healthy baseline (home) | planned (#330, #327), not tied to launch; the page labels them "Coming later" |
 | Own sign-in by e-mail code or passkey, beside Apple and Google; e-mail, passkey public keys and code hashes stored (policy 3) | built in the engine (`internal/auth/email.go`, `internal/auth/passkey.go`); codes sent through webgo SMTP (policy 9) |
-| Consent per health topic, fail closed, withdrawal deletes queued data too (policy 5) | Tree M M3, M-d. M3's topics do not yet cover every health input (screening, injuries, body measurements): map each before launch |
+| Consent per health topic, fail closed, withdrawal deletes queued data too (policy 5) | Tree M M3, M-d. Policy 5 names three topics since lifepace-engine#869 (daily readiness; injury and pain; feeling unwell); M3's topics do not yet cover every health input (injuries, body measurements): map each before launch |
 | EU hosting, per-user key for health data, audited access (policy 6) | Tree M M4, M-b, M-c |
 | 24-month deletion with a 30-day email, a run's raw file kept with the account (lifepace-engine#637), other raw device data 90 days, plan versions kept (policy 7) | Tree M M4, M-b, M-g |
 | Export, withdraw consent and delete the account in the app (policy 11) | Tree M M-b (export, deletion), M-d |
