@@ -93,7 +93,7 @@ the engine have to deliver it before launch, or the page changes first.
 | Runs imported from a zip of FIT files under Settings: the browser sends only the FIT files, other sports discarded, a run kept like a Garmin run (policy 4, 7) | lifepace-engine#501 (`/app/settings/import`); the privacy text ships before the engine change |
 | Race weather: only the location rounded to about 11 km leaves (policy 9) | built (docs/10 §9, "Handling the data"); off until launch |
 | Usage statistics only after the user switches on "Help improve LifePace", off by default (policy 2, 8) | `/v1/stats` built; the app sends it today without asking (owner decision 2026-10-25: opt-in). The app change is in lifepace-ios, not the engine |
-| Body mass trend on Progress: weight per day from entries on the website and from Apple Health, only while the switch is on; kept with the account after it goes off, never used for the plan (policy 4, 5, 7) | built in the engine for lifepace-engine#913 and #918 (`lk.body_masses`, `internal/store/bodymass.go`); the iPhone app's Apple Health send waits on lifepace-ios#125; deleting on switch-off is open in lifepace-engine#926 |
+| Body mass trend on Progress: weight per day from entries on the website and from Apple Health, only while the switch is on; deleted when it goes off, never used for the plan (policy 4, 5, 7) | built in the engine for lifepace-engine#913, #918 and #927 (`lk.body_masses`, `internal/store/bodymass.go`); the iPhone app asks before switching off in lifepace-ios#128 |
 | First run reminder: one e-mail through webgo SMTP the evening before the first run, day and start time stored (policy 3, 9) | built in the engine for lifepace-engine#912 (`lk.first_runs`, `cmd/firstrunreminder.go`) |
 
 ## Publish
